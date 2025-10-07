@@ -1,27 +1,29 @@
 
-import FrontLayout from "@/components/layout/FrontLayout";
 import Login from "@/pages/auth/Login";
 import ResetPassword from "@/pages/auth/ResetPassword";
 import SendOtp from "@/pages/auth/SendOtp";
 import SignUp from "@/pages/auth/SignUp";
 import Contract from "@/pages/contract/Contract";
 import HomePage from "@/pages/home";
-import SingleBlog from "@/pages/single-blog";
+
 import { createBrowserRouter } from "react-router";
+import Post from "@/components/module/blog/post";
+import AppLayout from "@/components/layout/AppLayout";
+import DashboardLayout from "@/components/layout/DashboardLayout";
 
 
 const router = createBrowserRouter([
     {
         path: "/",
-        Component:FrontLayout,
+        Component:AppLayout,
         children:[
             {
               index:true,
               Component:HomePage
             },
             {
-                path:"/single-blog/:slug",
-                Component:SingleBlog
+                path:"/post/:slug",
+                Component:Post
             },
             {
                 path:"/contract",
@@ -43,7 +45,11 @@ const router = createBrowserRouter([
                 path:"/resetpassword",
                 Component:ResetPassword
             }
-        ]
+        ],
+    },
+    {
+        path:"/me",
+        Component:DashboardLayout
     }
 ])
 

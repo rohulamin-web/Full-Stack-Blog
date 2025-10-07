@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 
@@ -8,10 +9,20 @@ const Blogs = () => {
   return (
    <>
 
-    <div className="max-w-(--breakpoint-xl) mx-auto py-10 lg:py-16 px-6 xl:px-0 flex flex-col lg:flex-row items-start gap-10">
+    <div className="justify-between max-w-(--breakpoint-xl) mx-auto px-4 sm:px-6 lg:px-8 py-16 xl:px-0">
        {/* === right Column: Posts === */}
-       <div>
-        <h2 className="text-2xl font-bold mt-4 pb-2">Our blogs</h2>
+        <div className="flex items-end justify-between px-4">
+                <h2 className="text-3xl font-bold tracking-tight">Our latest blogs</h2>
+                <Select defaultValue="latest">
+                    <SelectTrigger className="w-[180px]">
+                        <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="latest">Latest</SelectItem>
+                        <SelectItem value="oldest">Oldest</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
          <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
           <Card key={i} className="shadow-none overflow-hidden rounded-md py-0 relative">
@@ -34,7 +45,7 @@ const Blogs = () => {
                 A beginner&apos;s guide to blackchain for engineers
               </h3>
               <Button asChild size="sm" className="mt-6 shadow-none">
-                <Link to="single-blog/abc">
+                <Link to="post/abc">
                 Read more <ChevronRight />
                 </Link>
               </Button>
@@ -42,7 +53,6 @@ const Blogs = () => {
           </Card>
         ))}
       </div>
-       </div>
     </div>
 
    </>
