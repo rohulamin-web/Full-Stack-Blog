@@ -1,12 +1,15 @@
+import Blogs from "@/components/module/blog/Blog";
 import Banner from "./Banner";
-import MainSection from "./MainSection";
+
+
 
 
 function HomePage() {
     return ( 
         <>
         <Banner />
-        <MainSection />
+        <Blogs />
+  
         </>
      );
 }
