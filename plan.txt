@@ -1,0 +1,8 @@
+  RTK Query;
+
+1. baseUrl
+2. store
+3. slice / endpoint
+4. provide
+5. use
+
