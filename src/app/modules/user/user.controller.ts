@@ -6,6 +6,7 @@ import catchAsync from "../../../utils/catchAsync.js"
 import { UserServices } from "./user.services.js"
 
 
+
 const getUsers = catchAsync(async (req:Request, res:Response, next:NextFunction) => {
     
  const users =await User.find({})
@@ -26,7 +27,6 @@ const createUsers = catchAsync(async (req:Request, res:Response, next:NextFuncti
     res.status(httpStatus.CREATED).json({
         status: "success",
         message: "create user successfully",
-        // user:createdUser
         user: user
    
     })

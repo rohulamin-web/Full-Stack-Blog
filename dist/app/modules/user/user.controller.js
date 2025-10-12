@@ -15,7 +15,6 @@ const createUsers = catchAsync(async (req, res, next) => {
     res.status(httpStatus.CREATED).json({
         status: "success",
         message: "create user successfully",
-        // user:createdUser
         user: user
     });
 });
