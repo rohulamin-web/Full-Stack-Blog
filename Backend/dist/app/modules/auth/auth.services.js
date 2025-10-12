@@ -1,5 +1,6 @@
 import { User } from "../user/user.model.js";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 const login = async (payload, res) => {
     const { email, password } = payload;
     const isUserExist = await User.findOne({ email });
@@ -19,14 +20,20 @@ const login = async (payload, res) => {
             message: "password doesn't exist"
         });
     }
-    const loginUser = {
+    const tokePayload = {
         name: isUserExist?.name,
         email: isUserExist?.email,
         avatar: isUserExist?.avatar,
         isVerified: isUserExist?.isVerified,
         isPremium: isUserExist?.isPremium
     };
-    return loginUser;
+    const accessToken = jwt.sign(tokePayload, 'secret', {
+        expiresIn: "1h"
+    });
+    res.cookie("accessToken", accessToken);
+    return {
+        accessToken,
+    };
 };
 export const AuthServices = {
     login
