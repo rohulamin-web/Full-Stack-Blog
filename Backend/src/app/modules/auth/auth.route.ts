@@ -6,8 +6,9 @@ const router = Router();
 
 
 router.post("/login", AuthController.login)
-
 router.get("/me", AuthController.me)
+router.get("/logout", AuthController.logout)
+router.post("/sen-otp", AuthController.senOtp)
 
 
 export const AuthRoute = router;

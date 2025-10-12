@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { useLoginMutation } from "@/redux/modules/auth/auth.api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router";
+import { Link} from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -19,8 +19,6 @@ import { z } from "zod";
 function Login() {
 
   const [login] =  useLoginMutation();
-
-  const navigate = useNavigate();
 
      const form = useForm<z.infer<typeof formSchema>>({
     defaultValues: {
@@ -36,7 +34,6 @@ function Login() {
       if(res.status == "success"){
         toast.success("you are logged in successfully")
       }
-      navigate("/me")
       
     } catch (error) {
         toast.error("Log in failed")
@@ -50,7 +47,7 @@ function Login() {
     <div className="min-h-screen flex items-center justify-center">
       <div className="max-w-xs w-full flex flex-col items-center">
       
-        <p className="mt-32 text-xl font-semibold tracking-tight">
+        <p className="mt-7 text-xl font-semibold tracking-tight">
           Log in to your account
         </p>
         

@@ -20,6 +20,13 @@ const userApi = baseApi.injectEndpoints({
       }),
     }),
 
+     logout: builder.query({
+      query: () => ({
+        method: "GET",
+        url: "/auth/logout",
+      }),
+    }),
+
   }),
 })
 
@@ -27,5 +34,6 @@ const userApi = baseApi.injectEndpoints({
 
 export const {
     useLoginMutation,
-    useMeQuery
+    useMeQuery,
+    useLogoutQuery
 } = userApi;

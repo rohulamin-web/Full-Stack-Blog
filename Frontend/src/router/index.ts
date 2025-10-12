@@ -11,6 +11,7 @@ import Post from "@/components/module/blog/post";
 import AppLayout from "@/components/layout/AppLayout";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { WithAuth } from "@/utils/withAuth";
+import logout from "@/pages/auth/Logout";
 
 
 const router = createBrowserRouter([
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
             {
                 path:"/login",
                 Component:Login
+            },
+             {
+                path:"/logout",
+                Component:logout
             },
             {
                 path:"/sign-up",
