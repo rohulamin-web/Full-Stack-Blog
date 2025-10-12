@@ -2,8 +2,9 @@ import type { NextFunction, Request, Response } from "express"
 
 import httpStatus from "http-status-codes"
 import { User } from "./user.model.js"
-import catchAsync from "../../../utils/catchAsync.js"
+
 import { UserServices } from "./user.services.js"
+import catchAsync from "../../utils/catchAsync.js"
 
 
 

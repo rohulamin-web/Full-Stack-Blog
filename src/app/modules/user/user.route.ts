@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { UserController } from "./user.controller.js";
 import { createUserValidation } from "./user.validation.js";
-import { validationCheck } from "../../maddleware/ValidationCheck.js";
+import { validationCheck } from "../../middleware/validationCheck.js";
+
 
 
 const router = Router();
@@ -12,13 +13,4 @@ router.post("/create-users", validationCheck(createUserValidation), UserControll
 export const UserRoute = router;
 
 
-const err = [
-    {
-        path: "name",
-        message: "Password must be at least 3 characters long",
-    },
-    {
-        path: "password",
-        message: "Password must be at least 3 characters long",
-    }
-]
+
