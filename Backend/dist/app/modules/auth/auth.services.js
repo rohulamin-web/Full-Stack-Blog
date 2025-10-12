@@ -1,0 +1,34 @@
+import { User } from "../user/user.model.js";
+import bcrypt from "bcryptjs";
+const login = async (payload, res) => {
+    const { email, password } = payload;
+    const isUserExist = await User.findOne({ email });
+    if (!isUserExist) {
+        // throw new Error ("user doesn't exist")
+        res.status(404).json({
+            status: "error",
+            // message: "user doesn't exist"
+            message: "email doesn't exist"
+        });
+    }
+    const isPasswordMatch = await bcrypt.compare(password, isUserExist?.password);
+    if (!isPasswordMatch) {
+        res.status(404).json({
+            status: "error",
+            // message: "user doesn't exist"
+            message: "password doesn't exist"
+        });
+    }
+    const loginUser = {
+        name: isUserExist?.name,
+        email: isUserExist?.email,
+        avatar: isUserExist?.avatar,
+        isVerified: isUserExist?.isVerified,
+        isPremium: isUserExist?.isPremium
+    };
+    return loginUser;
+};
+export const AuthServices = {
+    login
+};
+//# sourceMappingURL=auth.services.js.map
