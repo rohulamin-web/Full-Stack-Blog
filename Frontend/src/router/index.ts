@@ -4,12 +4,13 @@ import ResetPassword from "@/pages/auth/ResetPassword";
 import SendOtp from "@/pages/auth/SendOtp";
 import SignUp from "@/pages/auth/SignUp";
 import Contract from "@/pages/contract/Contract";
-import HomePage from "@/pages/home";
+import HomePage from "@/components/pages/home";
 
 import { createBrowserRouter } from "react-router";
 import Post from "@/components/module/blog/post";
 import AppLayout from "@/components/layout/AppLayout";
 import DashboardLayout from "@/components/layout/DashboardLayout";
+import { WithAuth } from "@/utils/withAuth";
 
 
 const router = createBrowserRouter([
@@ -49,7 +50,7 @@ const router = createBrowserRouter([
     },
     {
         path:"/me",
-        Component:DashboardLayout
+        Component:WithAuth (DashboardLayout),
     }
 ])
 

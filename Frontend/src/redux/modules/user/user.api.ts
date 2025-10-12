@@ -9,7 +9,7 @@ const userApi = baseApi.injectEndpoints({
       query: (data) => ({
         method: "POST",
         url: "/user/create-users",
-        body:data
+        data:data
       }),
     }),
   }),

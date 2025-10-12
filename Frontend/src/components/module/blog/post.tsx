@@ -1,5 +1,5 @@
 
-import Banner from "@/pages/home/Banner";
+import Banner from "@/components/pages/home/Banner";
 
 function SinglePageContent() {
     return ( 

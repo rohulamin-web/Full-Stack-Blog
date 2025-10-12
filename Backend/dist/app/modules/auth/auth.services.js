@@ -1,6 +1,7 @@
 import { User } from "../user/user.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { createAccessToken, verifyAccessToken } from "../../utils/accessToken.js";
 const login = async (payload, res) => {
     const { email, password } = payload;
     const isUserExist = await User.findOne({ email });
@@ -20,22 +21,35 @@ const login = async (payload, res) => {
             message: "password doesn't exist"
         });
     }
-    const tokePayload = {
+    const tokenPayload = {
         name: isUserExist?.name,
         email: isUserExist?.email,
         avatar: isUserExist?.avatar,
         isVerified: isUserExist?.isVerified,
         isPremium: isUserExist?.isPremium
     };
-    const accessToken = jwt.sign(tokePayload, 'secret', {
-        expiresIn: "1h"
+    const accessToken = createAccessToken(tokenPayload);
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
     });
-    res.cookie("accessToken", accessToken);
     return {
         accessToken,
     };
 };
+const me = async (req, res) => {
+    const isAccessToken = req.cookies.accessToken;
+    if (!isAccessToken) {
+        res.status(401).json({
+            status: "error",
+            message: "user is not logged in"
+        });
+    }
+    const isVerified = verifyAccessToken(isAccessToken);
+    return isVerified;
+};
 export const AuthServices = {
-    login
+    login,
+    me
 };
 //# sourceMappingURL=auth.services.js.map
