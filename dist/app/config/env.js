@@ -2,7 +2,8 @@ import dotenv from "dotenv";
 dotenv.config();
 const envVarsFn = () => {
     const requiredEnvVars = [
-        "PORT"
+        "PORT",
+        "DB_URL"
     ];
     requiredEnvVars.forEach((kay) => {
         if (!process.env[kay]) {
@@ -11,6 +12,7 @@ const envVarsFn = () => {
     });
     return {
         PORT: process.env.PORT,
+        DB_URL: process.env.DB_URL,
     };
 };
 export const envVars = envVarsFn();

@@ -2,12 +2,15 @@ import dotenv from "dotenv"
 dotenv.config()
 
 type EnvType ={
-    PORT: string
+    PORT: string;
+    DB_URL:string;
 }
 
 const envVarsFn = ():EnvType=>{
   const requiredEnvVars:string [] = [
-    "PORT"
+    "PORT",
+    "DB_URL"
+    
   ];
 
   requiredEnvVars.forEach((kay:string)=> {
@@ -18,6 +21,7 @@ const envVarsFn = ():EnvType=>{
   })
 return {
     PORT: process.env.PORT as string,
+    DB_URL: process.env.DB_URL as string,
 }
 }
 
