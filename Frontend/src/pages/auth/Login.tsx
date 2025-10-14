@@ -44,7 +44,7 @@ function Login() {
 
     return ( 
         <>
-    <div className="min-h-screen flex items-center justify-center">
+    <div className="py-12 flex items-center justify-center">
       <div className="max-w-xs w-full flex flex-col items-center">
       
         <p className="mt-7 text-xl font-semibold tracking-tight">

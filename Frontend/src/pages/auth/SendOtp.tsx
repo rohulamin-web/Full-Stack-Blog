@@ -2,37 +2,47 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { useSendOtpMutation } from "@/redux/modules/auth/auth.api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 
 
  const formSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(8, "Password must be at least 8 characters long"),
 });
 
 
 function SendOtp() {
 
+  const navigate = useNavigate()
+
+  const [SendOtp] = useSendOtpMutation()
+
      const form = useForm<z.infer<typeof formSchema>>({
     defaultValues: {
       email: "",
-      password: "",
     },
     resolver: zodResolver(formSchema),
   });
-  const onsubmit = (data: z.infer<typeof formSchema>) => {
-    console.log(data);
-    toast.success("Think you")
-    form.reset()
+  const onsubmit = async (data: z.infer<typeof formSchema>) => {
+   
+    try {
+      await SendOtp(data).unwrap();
+      navigate("/verify-otp")
+    } catch (error) {
+      console.log(error);
+      toast.error("something is wrong")
+      
+    }
+
   };
 
     return ( 
         <>
-    <div className="min-h-screen flex items-center justify-center">
+    <div className="py-12 flex items-center justify-center">
       <div className="max-w-xs w-full flex flex-col items-center">
       
         <p className="mt-4 text-xl font-semibold tracking-tight">

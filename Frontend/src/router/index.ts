@@ -12,6 +12,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { WithAuth } from "@/utils/withAuth";
 import logout from "@/pages/auth/Logout";
+import VerifyOtp from "@/pages/auth/verifyOtp";
 
 
 const router = createBrowserRouter([
@@ -46,6 +47,10 @@ const router = createBrowserRouter([
             {
                 path:"/send-otp",
                 Component:SendOtp
+            },
+             {
+                path:"/verify-otp",
+                Component:VerifyOtp
             },
             {
                 path:"/resetpassword",

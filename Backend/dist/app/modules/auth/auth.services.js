@@ -1,6 +1,6 @@
 import { User } from "../user/user.model.js";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
+import jwt, {} from "jsonwebtoken";
 import { createAccessToken, createShortAccessToken, verifyAccessToken } from "../../utils/accessToken.js";
 import { generateOTP } from "../../utils/generateOTP.js";
 import { email } from "zod";
@@ -68,9 +68,53 @@ const sendOtp = async (req, res) => {
         secure: false
     });
 };
+const verifyOtp = async (req, res) => {
+    const isAccessToken = req.cookies.accessToken;
+    if (!isAccessToken) {
+        res.status(401).json({
+            status: "error",
+            message: "Invalid User"
+        });
+    }
+    const isVerified = verifyAccessToken(isAccessToken);
+    if (!isVerified) {
+        res.status(401).json({
+            status: "error",
+            message: "Unauthorize User"
+        });
+    }
+    const user = await User.findOne({ email: isVerified.email });
+    if (!user) {
+        res.status(401).json({
+            status: "error",
+            message: "user doesn't exist",
+            text: isVerified
+        });
+    }
+    if (user?.otp != req.body.otp) {
+        res.status(401).json({
+            status: "error",
+            message: "OTP dose not match"
+        });
+    }
+    const tokenPayload = {
+        name: user?.name,
+        email: user?.email,
+        role: user?.role,
+        avatar: user?.avatar,
+        isVerified: user?.isVerified,
+        isPremium: user?.isPremium
+    };
+    const accessToken = createAccessToken(tokenPayload);
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
+    });
+};
 export const AuthServices = {
     login,
     me,
-    sendOtp
+    sendOtp,
+    verifyOtp
 };
 //# sourceMappingURL=auth.services.js.map
