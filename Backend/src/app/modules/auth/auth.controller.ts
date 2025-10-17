@@ -67,10 +67,26 @@ const verifyOtp =catchAsync(async (req:Request, res:Response, next:NextFunction)
 
 
 
+const updatePassword =catchAsync(async (req:Request, res:Response, next:NextFunction) => {
+
+  const otpSend = await AuthServices.updatePassword(req, res)
+
+    res.status(httpStatus.CREATED).json({
+        status: "success",
+        message: " password updated successfully ",
+   
+    })
+})
+
+
+
+
+
 export const AuthController = {
     login,
     me,
     logout,
     senOtp,
-    verifyOtp
+    verifyOtp,
+    updatePassword
 }

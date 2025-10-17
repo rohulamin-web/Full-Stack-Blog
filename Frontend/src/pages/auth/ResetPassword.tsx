@@ -2,9 +2,10 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { useResetPassMutation } from "@/redux/modules/auth/auth.api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -27,6 +28,10 @@ const formSchema = z
 
 function ResetPassword() {
 
+  const navigate = useNavigate();
+
+  const [resetPass] = useResetPassMutation();
+
      const form = useForm<z.infer<typeof formSchema>>({
     defaultValues: {
       password:"",
@@ -34,10 +39,14 @@ function ResetPassword() {
     },
     resolver: zodResolver(formSchema),
   });
-  const onsubmit = (data: z.infer<typeof formSchema>) => {
-    console.log(data);
-    toast.success("Think you")
-    form.reset()
+  const onsubmit = async (data: z.infer<typeof formSchema>) => {
+    try {
+     await resetPass(data).unwrap();
+    navigate("login")
+    } catch (error) {
+      console.log(error);
+      toast.error("something is wrong")
+    }
   };
 
     return ( 

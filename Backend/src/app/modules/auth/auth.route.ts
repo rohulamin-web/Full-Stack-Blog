@@ -10,6 +10,7 @@ router.get("/me", AuthController.me)
 router.get("/logout", AuthController.logout)
 router.post("/sen-otp", AuthController.senOtp)
 router.post("/verify-otp", AuthController.verifyOtp)
+router.post("/update-password", AuthController.updatePassword)
 
 
 export const AuthRoute = router;

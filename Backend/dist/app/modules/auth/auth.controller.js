@@ -38,11 +38,19 @@ const verifyOtp = catchAsync(async (req, res, next) => {
         message: " OTP verified  successfully ",
     });
 });
+const updatePassword = catchAsync(async (req, res, next) => {
+    const otpSend = await AuthServices.updatePassword(req, res);
+    res.status(httpStatus.CREATED).json({
+        status: "success",
+        message: " password updated successfully ",
+    });
+});
 export const AuthController = {
     login,
     me,
     logout,
     senOtp,
-    verifyOtp
+    verifyOtp,
+    updatePassword
 };
 //# sourceMappingURL=auth.controller.js.map

@@ -53,7 +53,7 @@ const router = createBrowserRouter([
                 Component:VerifyOtp
             },
             {
-                path:"/resetpassword",
+                path:"/reset-password",
                 Component:ResetPassword
             }
         ],
