@@ -3,10 +3,12 @@ import { User } from "../user/user.model.js";
 import type { IAuth} from "./auth.interface.js"
 import bcrypt from "bcryptjs";
 import jwt, { type JwtPayload } from "jsonwebtoken"
+import nodemailer from "nodemailer"
 import { createAccessToken, createShortAccessToken, verifyAccessToken } from "../../utils/accessToken.js";
 import { generateOTP } from "../../utils/generateOTP.js";
 import { email } from "zod";
 import { encryptPassword } from "../../utils/password.js";
+import { envVars } from "../../config/env.js";
 
 const login = async (payload: IAuth, res: Response) =>{
     const {email, password} = payload;
@@ -73,6 +75,7 @@ const me = async (req:Request, res:Response) => {
 const sendOtp = async (req:Request, res:Response) => {
  
     const user = await User.findOne({email: req.body.email});
+    const otp = generateOTP();
 
     if(!user){
          res.status(401).json({
@@ -85,12 +88,36 @@ const sendOtp = async (req:Request, res:Response) => {
 
     const updateUser = await User.updateOne(
         {email: user?.email},
-         { $set: { otp: generateOTP()} },
+         { $set: { otp } },
     )
 
     const accessToken = createShortAccessToken({
         email: user?.email,
     })
+
+
+
+      const transporter = nodemailer.createTransport({
+        host: envVars.EMAIL.SMTP_HOST,
+        port: envVars.EMAIL.SMTP_PORT,
+        secure: false, // true for 465, false for other ports
+        auth: {
+            user:envVars.EMAIL.SMTP_USERNAME,
+            pass: envVars.EMAIL.SMTP_PASS,
+        },
+        } as nodemailer. TransportOptions);
+
+
+      const info = await transporter.sendMail({
+        from: 'rohulamin5462@gmail.com',
+        to: "dev.rohulamin@gmail.com",
+        subject: "Reset password OTP",
+        // text: "Hello world?", // plain‑text body
+        html: `<b>Your otp is ${otp}?</b>`, // HTML body
+    });
+
+  console.log("Message sent:", info.messageId);
+
 
 
   res.cookie ("accessToken", accessToken, {
