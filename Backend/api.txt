@@ -1,11 +1,6 @@
 
 
-
-
-================User API===============
-/user/all-user  (GET)
-/user/create-user  (POST)
-/user/delete-user  (POST)
-/user/update-user/:id  (POST)
-
-
+template banate hobe
+template e data pass korte hobe 
+template er path dorte hobe 
+template use korte hobe 
