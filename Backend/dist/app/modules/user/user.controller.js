@@ -15,7 +15,8 @@ const createUsers = catchAsync(async (req, res, next) => {
     res.status(httpStatus.CREATED).json({
         status: "success",
         message: "create user successfully",
-        user: user
+        user: user.user,
+        payment: user.payment
     });
 });
 export const UserController = {
