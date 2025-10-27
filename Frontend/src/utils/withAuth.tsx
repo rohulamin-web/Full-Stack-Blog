@@ -5,10 +5,9 @@ import { Navigate } from "react-router";
 
 
 export const WithAuth = (Component:ComponentType) => {
-    
   return function WithAuthComponent() {
      const {data, isLoading} = useMeQuery(undefined)
-  
+    
      if(isLoading) {
       return <p>Loading...</p>
      }

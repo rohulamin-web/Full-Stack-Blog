@@ -5,13 +5,11 @@ import SendOtp from "@/pages/auth/SendOtp";
 import SignUp from "@/pages/auth/SignUp";
 import Contract from "@/pages/contract/Contract";
 import HomePage from "@/components/pages/home";
-
 import { createBrowserRouter } from "react-router";
 import Post from "@/components/module/blog/post";
 import AppLayout from "@/components/layout/AppLayout";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { WithAuth } from "@/utils/withAuth";
-import logout from "@/pages/auth/Logout";
 import VerifyOtp from "@/pages/auth/verifyOtp";
 
 
@@ -35,10 +33,6 @@ const router = createBrowserRouter([
             {
                 path:"/login",
                 Component:Login
-            },
-             {
-                path:"/logout",
-                Component:logout
             },
             {
                 path:"/sign-up",
