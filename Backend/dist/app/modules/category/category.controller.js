@@ -6,8 +6,24 @@ const create = catchAsync(async (req, res, next) => {
     const data = await CategoryService.create(req);
     res.status(httpStatus.CREATED).json({
         status: "success",
-        message: "user logged in successfully",
-        data
+        message: "Category added successfully",
+        data,
+    });
+});
+const update = catchAsync(async (req, res, next) => {
+    const data = await CategoryService.update(req, req.params.id);
+    res.status(httpStatus.CREATED).json({
+        status: "success",
+        message: "Category updated successfully",
+        data,
+    });
+});
+const delete_cat = catchAsync(async (req, res, next) => {
+    const data = await Category.findByIdAndDelete(req.params.id);
+    res.status(httpStatus.CREATED).json({
+        status: "success",
+        message: "Category removed successfully",
+        data,
     });
 });
 const allCategories = catchAsync(async (req, res, next) => {
@@ -15,7 +31,7 @@ const allCategories = catchAsync(async (req, res, next) => {
     res.status(httpStatus.CREATED).json({
         status: "success",
         message: "user logged in successfully",
-        data
+        data,
     });
 });
 const viewCategory = catchAsync(async (req, res, next) => {
@@ -24,12 +40,14 @@ const viewCategory = catchAsync(async (req, res, next) => {
     res.status(httpStatus.CREATED).json({
         status: "success",
         message: "Data retrieved successfully",
-        data
+        data,
     });
 });
 export const CategoryController = {
     create,
+    update,
+    delete_cat,
     allCategories,
-    viewCategory
+    viewCategory,
 };
 //# sourceMappingURL=category.controller.js.map

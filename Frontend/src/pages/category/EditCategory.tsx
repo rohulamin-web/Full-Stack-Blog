@@ -10,10 +10,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import {
-  useCreateMutation,
+  useUpdateMutation,
   useViewCategoryQuery,
 } from "@/redux/modules/category/category.api";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
@@ -26,10 +27,9 @@ const formSchema = z.object({
 function EditCategory() {
   const params = useParams();
 
-  const { data } = useViewCategoryQuery(params.id);
-  console.log(data);
+  const [update] = useUpdateMutation();
 
-  const [CreateCat] = useCreateMutation();
+  const { data } = useViewCategoryQuery(params.id);
 
   const navigate = useNavigate();
 
@@ -41,7 +41,7 @@ function EditCategory() {
   });
   const onsubmit = async (data: z.infer<typeof formSchema>) => {
     try {
-      const res = await CreateCat(data).unwrap();
+      const res = await update({ data, id: params.id }).unwrap();
       if (res.status == "success") {
         toast.success("category added successfully");
       }
@@ -51,6 +51,13 @@ function EditCategory() {
       console.log(error);
     }
   };
+
+  useEffect(() => {
+    if (data) {
+      console.log(data);
+      form.setValue("title", data.data.title);
+    }
+  }, [data, form]);
 
   return (
     <>

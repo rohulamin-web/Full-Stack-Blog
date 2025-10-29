@@ -7,11 +7,31 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useGetCategoriesQuery } from "@/redux/modules/category/category.api";
+import {
+  useDeleteMutation,
+  useGetCategoriesQuery,
+} from "@/redux/modules/category/category.api";
 import { Link } from "react-router";
+import { toast } from "sonner";
 
 function AllCategories() {
   const { data, isLoading } = useGetCategoriesQuery(undefined);
+
+  const [deletCat] = useDeleteMutation();
+
+  const handleDelete = async (id: string) => {
+    const isConfirm = confirm("Are you sure want to delete it?");
+    if (!isConfirm) {
+      return;
+    }
+
+    try {
+      await deletCat(id);
+      toast.success("Category remove successfully");
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <div>
@@ -43,7 +63,12 @@ function AllCategories() {
                       <Button asChild className="cursor-pointer">
                         <Link to={`/me/edit-category/${cat._id}`}> Edit</Link>
                       </Button>
-                      <Button className="cursor-pointer">Delete</Button>
+                      <Button
+                        onClick={() => handleDelete(cat._id)}
+                        className="cursor-pointer"
+                      >
+                        Delete
+                      </Button>
                     </div>
                   </TableCell>
                 </TableRow>
