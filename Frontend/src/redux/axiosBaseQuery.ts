@@ -1,19 +1,17 @@
-
-import axios from 'axios'
-import type { AxiosRequestConfig, AxiosError } from 'axios'
-import type { BaseQueryFn } from '@reduxjs/toolkit/query'
-
+import axios from "axios";
+import type { AxiosRequestConfig, AxiosError } from "axios";
+import type { BaseQueryFn } from "@reduxjs/toolkit/query";
 
 export const axiosBaseQuery =
   (
-    { baseUrl }: { baseUrl: string } = { baseUrl: '' },
+    { baseUrl }: { baseUrl: string } = { baseUrl: "" }
   ): BaseQueryFn<
     {
-      url: string
-      method?: AxiosRequestConfig['method']
-      data?: AxiosRequestConfig['data']
-      params?: AxiosRequestConfig['params']
-      headers?: AxiosRequestConfig['headers']
+      url: string;
+      method?: AxiosRequestConfig["method"];
+      data?: AxiosRequestConfig["data"];
+      params?: AxiosRequestConfig["params"];
+      headers?: AxiosRequestConfig["headers"];
     },
     unknown,
     unknown
@@ -26,16 +24,16 @@ export const axiosBaseQuery =
         data,
         params,
         headers,
-        withCredentials: true
-      })
-      return { data: result.data }
+        withCredentials: true,
+      });
+      return { data: result.data };
     } catch (axiosError) {
-      const err = axiosError as AxiosError
+      const err = axiosError as AxiosError;
       return {
         error: {
           status: err.response?.status,
           data: err.response?.data || err.message,
         },
-      }
+      };
     }
-  }
+  };

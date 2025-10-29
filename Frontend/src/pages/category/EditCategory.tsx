@@ -1,0 +1,101 @@
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import {
+  useCreateMutation,
+  useViewCategoryQuery,
+} from "@/redux/modules/category/category.api";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { useNavigate, useParams } from "react-router";
+import { toast } from "sonner";
+import { z } from "zod";
+
+const formSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+});
+
+function EditCategory() {
+  const params = useParams();
+
+  const { data } = useViewCategoryQuery(params.id);
+  console.log(data);
+
+  const [CreateCat] = useCreateMutation();
+
+  const navigate = useNavigate();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    defaultValues: {
+      title: "",
+    },
+    resolver: zodResolver(formSchema),
+  });
+  const onsubmit = async (data: z.infer<typeof formSchema>) => {
+    try {
+      const res = await CreateCat(data).unwrap();
+      if (res.status == "success") {
+        toast.success("category added successfully");
+      }
+      navigate("/me/all/categories");
+    } catch (error) {
+      toast.error("something error");
+      console.log(error);
+    }
+  };
+
+  return (
+    <>
+      <div className="py-12 flex items-center justify-center">
+        <div className="max-w-xs w-full flex flex-col items-center border p-4 rounded-lg">
+          <p className="mt-7 text-xl font-semibold tracking-tight">
+            Update Category
+          </p>
+
+          <div className="my-7 w-full flex items-center justify-center overflow-hidden">
+            <Separator />
+            <Separator />
+          </div>
+          <Form {...form}>
+            <form
+              className="w-full space-y-4"
+              onSubmit={form.handleSubmit(onsubmit)}
+            >
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Category Title</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Title"
+                        className="w-full"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <Button type="submit" className="mt-4 w-full">
+                Update Category
+              </Button>
+            </form>
+          </Form>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default EditCategory;

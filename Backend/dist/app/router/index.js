@@ -2,22 +2,27 @@ import { Router } from "express";
 import { UserRoute } from "../modules/user/user.route.js";
 import { AuthRoute } from "../modules/auth/auth.route.js";
 import { PaymentRoute } from "../modules/payment/payment.route.js";
+import { CategoryRoute } from "../modules/category/category.route.js";
 const router = Router();
 const routerList = [
     {
         path: "/user",
-        route: UserRoute
+        route: UserRoute,
     },
     {
         path: "/auth",
-        route: AuthRoute
+        route: AuthRoute,
     },
     {
         path: "/payment",
-        route: PaymentRoute
-    }
+        route: PaymentRoute,
+    },
+    {
+        path: "/category",
+        route: CategoryRoute,
+    },
 ];
-routerList.forEach(route => {
+routerList.forEach((route) => {
     router.use(route.path, route.route);
 });
 export default router;
